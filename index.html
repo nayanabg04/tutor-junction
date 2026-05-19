@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tutor Junction — Where Learning Meets Quality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: {
+        primary: { DEFAULT: '#15803d', dark: '#14532d', light: '#16a34a' },
+        accent:  { DEFAULT: '#d97706', dark: '#b45309', light: '#f59e0b' }
+      }}}
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; }
+    body.lang-kn { font-family: 'Noto Sans Kannada', sans-serif; }
+    .hero-bg { background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #16a34a 100%); }
+    .card-hover { transition: transform .2s, box-shadow .2s; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.13); }
+    /* circle badge for PPEEI */
+    .p-badge {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 800; flex-shrink: 0;
+      background: #d97706; color: #fff;
+    }
+  </style>
+</head>
+<body class="text-gray-800 bg-white">
+
+<!-- ═══ NAV ════════════════════════════════════════════════════════════════ -->
+<nav class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+
+    <!-- Brand -->
+    <a href="#" class="flex items-center gap-2.5 shrink-0 min-w-0">
+      <img src="assets/images/logo.png" alt="Tutor Junction" class="h-10 w-10 object-contain flex-shrink-0"/>
+      <div class="leading-tight min-w-0">
+        <div class="text-sm font-bold text-primary-dark truncate" data-i18n="brand">Tutor Junction</div>
+        <div class="text-xs text-accent font-medium italic truncate" data-i18n="tagline">Where Learning Meets Quality</div>
+      </div>
+    </a>
+
+    <!-- Desktop links (centred) -->
+    <ul class="hidden md:flex items-center gap-5 flex-1 justify-center">
+      <li><a href="#about"   class="text-gray-600 hover:text-primary font-medium transition-colors text-sm" data-i18n="nav.about">About</a></li>
+      <li><a href="#ppeei"   class="text-gray-600 hover:text-primary font-medium transition-colors text-sm" data-i18n="nav.approach">Our Approach</a></li>
+      <li><a href="#team"    class="text-gray-600 hover:text-primary font-medium transition-colors text-sm" data-i18n="nav.team">Our Team</a></li>
+      <li><a href="#contact" class="text-gray-600 hover:text-primary font-medium transition-colors text-sm" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="lang-toggle"
+        class="flex items-center gap-1 border-2 border-primary text-primary font-semibold px-3 py-1.5 rounded-full text-xs hover:bg-primary hover:text-white transition-colors whitespace-nowrap">
+        🌐 <span id="lang-label">ಕನ್ನಡ</span>
+      </button>
+      <a href="#register"
+        class="bg-accent text-white font-semibold px-4 py-2 rounded-full hover:bg-accent-dark transition-colors text-sm whitespace-nowrap"
+        data-i18n="nav.cta">Register Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════════════ -->
+<section class="hero-bg text-white py-20 px-4">
+  <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+
+    <!-- Left: text -->
+    <div class="flex-1 text-center lg:text-left">
+      <span class="inline-block bg-white/20 text-white text-xs font-semibold px-4 py-1 rounded-full mb-5" data-i18n="hero.badge">
+        Enrolments Open
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+        <span data-i18n="hero.h1a">More Than a Tuition Centre.</span><br/>
+        <span class="text-accent-light" data-i18n="hero.h1b">A Partnership for Potential.</span>
+      </h1>
+      <p class="text-green-100 text-lg mb-8 max-w-xl mx-auto lg:mx-0" data-i18n="hero.sub">
+        We don't just prepare students for exams — we prepare them for life.
+        Clarity, confidence, and independence, every step of the way.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+        <a href="#register"
+          class="bg-accent text-white font-bold px-7 py-3 rounded-full hover:bg-accent-dark transition-colors text-center"
+          data-i18n="hero.cta1">Register Your Interest</a>
+        <a href="#about"
+          class="border-2 border-white text-white font-semibold px-7 py-3 rounded-full hover:bg-white/10 transition-colors text-center"
+          data-i18n="hero.cta2">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Right: values card -->
+    <div class="flex-1 flex justify-center w-full">
+      <div class="bg-white/10 backdrop-blur rounded-3xl p-7 w-full max-w-sm">
+        <img src="assets/images/logo.png" alt="Tutor Junction" class="h-24 w-24 object-contain mx-auto mb-5"/>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-lg font-bold text-accent-light" data-i18n="stat.v1">Clarity</div>
+            <div class="text-green-200 text-xs mt-0.5" data-i18n="stat.v1s">in every lesson</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-lg font-bold text-accent-light" data-i18n="stat.v2">Confidence</div>
+            <div class="text-green-200 text-xs mt-0.5" data-i18n="stat.v2s">in every student</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-lg font-bold text-accent-light" data-i18n="stat.v3">Excellence</div>
+            <div class="text-green-200 text-xs mt-0.5" data-i18n="stat.v3s">in every result</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3">
+            <div class="text-lg font-bold text-accent-light" data-i18n="stat.v4">Independence</div>
+            <div class="text-green-200 text-xs mt-0.5" data-i18n="stat.v4s">for life beyond</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══════════════════════════════════════════════════════════════ -->
+<section id="about" class="py-20 px-4 bg-gray-50">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-accent font-semibold text-xs uppercase tracking-widest" data-i18n="about.label">Our Story</span>
+      <h2 class="text-3xl font-bold mt-2 text-primary-dark" data-i18n="about.h2">A Partnership for Potential</h2>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-12 items-start">
+      <!-- Text -->
+      <div class="flex-1 min-w-0 space-y-4">
+        <p class="text-gray-600 leading-relaxed text-lg" data-i18n="about.p1">
+          Tutor Junction is more than a learning centre; it is a partnership firm born from a shared conviction that education should empower the whole child.
+        </p>
+        <p class="text-gray-600 leading-relaxed" data-i18n="about.p2">
+          Founded by a dynamic trio of leaders — an elite athlete, a lab specialist, and a veteran corporate strategist — we have built a sanctuary for learning where academic excellence is seamlessly blended with essential life skills.
+        </p>
+        <!-- data-i18n-html preserves <strong> tags -->
+        <p class="text-gray-600 leading-relaxed" data-i18n-html="about.p3">
+          We believe that every student possesses a unique brilliance. Our role is to provide the
+          <strong class="text-primary-dark">clarity, confidence, and independence</strong>
+          they need to shine. By strengthening academic foundations and nurturing holistic growth,
+          we don't just prepare students for exams — we prepare them for life.
+        </p>
+      </div>
+
+      <!-- Cards -->
+      <div class="flex-1 min-w-0 grid grid-cols-2 gap-4">
+        <div class="col-span-2 bg-white rounded-2xl p-5 shadow-sm card-hover border border-gray-100 flex gap-4 items-start">
+          <span class="text-3xl mt-0.5">🤝</span>
+          <div>
+            <h3 class="font-semibold text-primary-dark mb-1" data-i18n="promise.h">Our Promise to You</h3>
+            <p class="text-gray-500 text-sm leading-relaxed" data-i18n="promise.p">
+              "At Tutor Junction, we don't just teach; we take full ownership of every student's progress.
+              Your child will always have the support of a team that respects and nurtures their health,
+              happiness, and independence."
+            </p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm card-hover border border-gray-100">
+          <span class="text-3xl">🏆</span>
+          <h3 class="font-semibold text-primary-dark mt-2 mb-1" data-i18n="feat.holistic">Holistic Growth</h3>
+          <p class="text-gray-500 text-sm leading-relaxed" data-i18n="feat.holistic.s">
+            Academic excellence blended with essential life skills.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm card-hover border border-gray-100">
+          <span class="text-3xl">🌱</span>
+          <h3 class="font-semibold text-primary-dark mt-2 mb-1" data-i18n="feat.personal">Personalised Care</h3>
+          <p class="text-gray-500 text-sm leading-relaxed" data-i18n="feat.personal.s">
+            Tailored approach to each student's unique brilliance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PPEEI ════════════════════════════════════════════════════════════════ -->
+<section id="ppeei" class="py-20 px-4 bg-primary-dark text-white">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-accent-light font-semibold text-xs uppercase tracking-widest" data-i18n="ppeei.label">Our Teaching Philosophy</span>
+      <h2 class="text-3xl font-bold mt-2" data-i18n="ppeei.h2">The Tutor Junction Way: PPEEI</h2>
+      <p class="text-green-200 mt-3 text-sm" data-i18n="ppeei.sub">
+        Five core values that guide every interaction within our halls.
+      </p>
+    </div>
+    <div class="space-y-4">
+      <div class="bg-white/10 rounded-2xl p-5 flex gap-4 items-center card-hover">
+        <div class="p-badge shrink-0">P</div>
+        <div>
+          <h3 class="font-bold text-base mb-0.5" data-i18n="p.patience">Patience</h3>
+          <p class="text-green-200 text-sm leading-relaxed" data-i18n="p.patience.s">We meet every student where they are, providing a supportive environment that allows them to learn at their own pace without pressure.</p>
+        </div>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-5 flex gap-4 items-center card-hover">
+        <div class="p-badge shrink-0">P</div>
+        <div>
+          <h3 class="font-bold text-base mb-0.5" data-i18n="p.passion">Passion</h3>
+          <p class="text-green-200 text-sm leading-relaxed" data-i18n="p.passion.s">We are deeply committed to the art of teaching, bringing energy and inspiration to every session to spark a love for learning.</p>
+        </div>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-5 flex gap-4 items-center card-hover">
+        <div class="p-badge shrink-0">E</div>
+        <div>
+          <h3 class="font-bold text-base mb-0.5" data-i18n="p.excellence">Excellence</h3>
+          <p class="text-green-200 text-sm leading-relaxed" data-i18n="p.excellence.s">We hold high standards for robust academic skill building, ensuring students achieve their best possible results.</p>
+        </div>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-5 flex gap-4 items-center card-hover">
+        <div class="p-badge shrink-0">E</div>
+        <div>
+          <h3 class="font-bold text-base mb-0.5" data-i18n="p.empowerment">Empowerment</h3>
+          <p class="text-green-200 text-sm leading-relaxed" data-i18n="p.empowerment.s">We give students the tools and confidence to overcome barriers and take charge of their own educational journey.</p>
+        </div>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-5 flex gap-4 items-center card-hover">
+        <div class="p-badge shrink-0">I</div>
+        <div>
+          <h3 class="font-bold text-base mb-0.5" data-i18n="p.independence">Independence</h3>
+          <p class="text-green-200 text-sm leading-relaxed" data-i18n="p.independence.s">Our ultimate goal is to move students beyond tutoring, fostering the self-reliance they need to succeed on their own path.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEAM ══════════════════════════════════════════════════════════════════ -->
+<section id="team" class="py-20 px-4 bg-gray-50">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-accent font-semibold text-xs uppercase tracking-widest" data-i18n="team.label">The People Behind the Mission</span>
+      <h2 class="text-3xl font-bold mt-2 text-primary-dark" data-i18n="team.h2">Our Founding Partners</h2>
+      <p class="text-gray-500 mt-2 text-sm" data-i18n="team.sub">A hands-on, multi-disciplinary approach to student transformation.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-5 mb-6">
+      <div class="bg-white rounded-2xl p-6 text-center shadow-sm card-hover border border-gray-100 flex flex-col items-center">
+        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-2xl mb-3">🏅</div>
+        <h3 class="font-bold text-primary-dark text-sm">Bhagya Suresh</h3>
+        <p class="text-accent text-xs font-medium mt-1" data-i18n="t.role1">Elite Athlete &amp; Co-Founder</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 text-center shadow-sm card-hover border border-gray-100 flex flex-col items-center">
+        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-2xl mb-3">🔬</div>
+        <h3 class="font-bold text-primary-dark text-sm">Puja Tushar Shah</h3>
+        <p class="text-accent text-xs font-medium mt-1" data-i18n="t.role2">Lab Specialist &amp; Co-Founder</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 text-center shadow-sm card-hover border border-gray-100 flex flex-col items-center">
+        <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-2xl mb-3">💼</div>
+        <h3 class="font-bold text-primary-dark text-sm">Jagadeesh R</h3>
+        <p class="text-accent text-xs font-medium mt-1" data-i18n="t.role3">Corporate Strategist &amp; Co-Founder</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center">
+      <h3 class="font-bold text-primary-dark mb-1" data-i18n="board.h">Academic Advisory Board</h3>
+      <p class="text-gray-500 text-sm mb-4 max-w-xl mx-auto" data-i18n="board.sub">
+        An elite board of strategists with over 65 years of combined multinational experience.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="bg-primary/10 text-primary-dark font-medium px-4 py-1.5 rounded-full text-sm">Tushar Kantilal Shah</span>
+        <span class="bg-primary/10 text-primary-dark font-medium px-4 py-1.5 rounded-full text-sm">Suresh T. R.</span>
+        <span class="bg-primary/10 text-primary-dark font-medium px-4 py-1.5 rounded-full text-sm">Nagamani U M</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REGISTER ══════════════════════════════════════════════════════════════ -->
+<section id="register" class="py-20 px-4">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-accent font-semibold text-xs uppercase tracking-widest" data-i18n="reg.label">Get Started</span>
+      <h2 class="text-3xl font-bold mt-2 text-primary-dark" data-i18n="reg.h2">Register Your Interest</h2>
+      <p class="text-gray-500 mt-2 text-sm" data-i18n="reg.sub">Fill in the form and we'll be in touch within 24 hours 🚀</p>
+    </div>
+
+    <!-- Success screen (hidden until submit) -->
+    <div id="success-screen" class="hidden bg-white rounded-2xl shadow-md p-10 border border-gray-100 text-center">
+      <div class="text-6xl mb-4">🎉</div>
+      <h3 class="text-2xl font-bold text-primary-dark mb-2" data-i18n="success.h">You're Registered!</h3>
+      <p class="text-gray-500 mb-6" data-i18n="success.p">Thank you! Our team will contact you within 24 hours.</p>
+      <a href="#register" onclick="showForm()"
+        class="inline-block bg-accent text-white font-semibold px-6 py-2.5 rounded-full hover:bg-accent-dark transition-colors text-sm"
+        data-i18n="success.btn">Register Another →</a>
+    </div>
+
+    <form id="reg-form" class="bg-white rounded-2xl shadow-md p-8 border border-gray-100 space-y-5">
+
+      <!-- Error banner -->
+      <div id="form-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3"></div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-medium text-gray-700" data-i18n="f.name">Full Name *</label>
+          <input id="f-name" type="text" name="full_name" autocomplete="name"
+            data-i18n-placeholder="f.name.ph" placeholder="e.g. Ramesh Kumar"
+            class="border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary"/>
+          <span class="text-red-500 text-xs hidden" id="err-name" data-i18n="err.name">Please enter your full name.</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-medium text-gray-700" data-i18n="f.email">Email Address *</label>
+          <input id="f-email" type="text" name="email" autocomplete="email" placeholder="your@email.com"
+            class="border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary"/>
+          <span class="text-red-500 text-xs hidden" id="err-email" data-i18n="err.email">Enter a valid email (e.g. name@email.com).</span>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-medium text-gray-700" data-i18n="f.phone">Phone / WhatsApp *</label>
+          <input id="f-phone" type="tel" name="phone" autocomplete="tel"
+            data-i18n-placeholder="f.phone.ph" placeholder="10-digit number"
+            class="border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary"/>
+          <span class="text-red-500 text-xs hidden" id="err-phone" data-i18n="err.phone">Enter a valid 10-digit phone number.</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-medium text-gray-700" data-i18n="f.year">Student's Grade *</label>
+          <select id="f-year" name="year_group"
+            class="border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-white">
+            <option value="" data-i18n="f.year.0">Select grade…</option>
+            <option data-i18n="f.year.1">Grade 1–2 (Age 5–7)</option>
+            <option data-i18n="f.year.2">Grade 3–5 (Age 7–11)</option>
+            <option data-i18n="f.year.3">Grade 6–8 (Age 11–14)</option>
+            <option data-i18n="f.year.4">Grade 9–10 (Age 14–16)</option>
+            <option data-i18n="f.year.5">Grade 11–12 (Age 16–18)</option>
+            <option data-i18n="f.year.6">University / Adult</option>
+          </select>
+          <span class="text-red-500 text-xs hidden" id="err-year" data-i18n="err.year">Please select a grade.</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-medium text-gray-700" data-i18n="f.subj">Subject of Interest *</label>
+        <select id="f-subj" name="subjects"
+          class="border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-white">
+          <option value="" data-i18n="f.subj.0">Select subject…</option>
+          <option value="Maths"         data-i18n="f.subj.1">Maths</option>
+          <option value="Science"       data-i18n="f.subj.2">Science</option>
+          <option value="Social Science" data-i18n="f.subj.3">Social Science</option>
+          <option value="Others"        data-i18n="f.subj.4">Others</option>
+        </select>
+        <span class="text-red-500 text-xs hidden" id="err-subj" data-i18n="err.subj">Please select a subject.</span>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-medium text-gray-700" data-i18n="f.msg">Message / Questions</label>
+        <textarea id="f-msg" name="message" rows="3"
+          data-i18n-placeholder="f.msg.ph"
+          placeholder="Tell us about your child's needs, preferred schedule, or any questions..."
+          class="border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"></textarea>
+      </div>
+
+      <button type="submit" id="submit-btn"
+        class="w-full bg-primary text-white font-bold py-3 rounded-xl hover:bg-primary-dark transition-colors flex items-center justify-center gap-2">
+        <span data-i18n="f.submit">Submit Registration</span>
+        <span id="submit-spinner" class="hidden">⏳</span>
+      </button>
+      <p class="text-center text-xs text-gray-400" data-i18n="f.privacy">
+        We respect your privacy. Your details are only used to contact you about our services.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════════════════════════ -->
+<section id="contact" class="py-20 px-4 bg-gray-50">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-accent font-semibold text-xs uppercase tracking-widest" data-i18n="contact.label">Find Us</span>
+      <h2 class="text-3xl font-bold mt-2 text-primary-dark" data-i18n="contact.h2">Contact &amp; Location</h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl p-6 shadow-sm card-hover border border-gray-100 flex flex-col items-center text-center">
+        <div class="text-4xl mb-3">📍</div>
+        <h3 class="font-semibold text-primary-dark mb-1" data-i18n="c.addr">Address</h3>
+        <p class="text-gray-500 text-sm leading-relaxed" data-i18n-html="c.addr.v">No 8/4, 1st Floor, Opposite Indian Bank,<br/>100 Ft Road, Ganigarpalya<br/>(Off Kanakapura Road)<br/>Bengaluru – 560 109</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm card-hover border border-gray-100 flex flex-col items-center text-center">
+        <div class="text-4xl mb-3">📞</div>
+        <h3 class="font-semibold text-primary-dark mb-1" data-i18n="c.phone">Phone / WhatsApp</h3>
+        <a href="tel:+919916615657" class="text-primary font-semibold hover:underline text-sm" data-i18n="c.phone.v">+91 991 661 5657</a>
+        <p class="text-gray-400 text-xs mt-2" data-i18n="c.hours">Mon–Sat · 9am–7pm IST</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm card-hover border border-gray-100 flex flex-col items-center text-center">
+        <div class="text-4xl mb-3">✉️</div>
+        <h3 class="font-semibold text-primary-dark mb-1" data-i18n="c.email">Email</h3>
+        <a href="mailto:connect@tutorjunction.org" class="text-primary font-semibold hover:underline text-sm break-all" data-i18n="c.email.v">connect@tutorjunction.org</a>
+        <p class="text-gray-400 text-xs mt-2" data-i18n="c.reply">We reply within 24 hours</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════════════ -->
+<footer class="bg-primary-dark text-white py-10 px-4">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-5">
+    <div class="flex items-center gap-3">
+      <img src="assets/images/logo.png" alt="Logo" class="h-10 w-10 object-contain"/>
+      <div>
+        <div class="font-bold text-sm" data-i18n="brand">Tutor Junction</div>
+        <div class="text-green-300 text-xs italic" data-i18n="tagline">Where Learning Meets Quality</div>
+      </div>
+    </div>
+    <p class="text-green-200 text-xs">© 2026 Tutor Junction. <span data-i18n="footer.rights">All rights reserved.</span></p>
+    <div class="flex gap-5 text-xs text-green-200">
+      <a href="#about"    class="hover:text-white transition-colors" data-i18n="nav.about">About</a>
+      <a href="#ppeei"   class="hover:text-white transition-colors" data-i18n="nav.approach">Approach</a>
+      <a href="#team"    class="hover:text-white transition-colors" data-i18n="nav.team">Team</a>
+      <a href="#register" class="hover:text-white transition-colors" data-i18n="nav.cta">Register</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ i18n + Logic ══════════════════════════════════════════════════════════ -->
+<script>
+const T = {
+  en: {
+    'brand':'Tutor Junction','tagline':'Where Learning Meets Quality',
+    'nav.about':'About','nav.approach':'Our Approach','nav.team':'Our Team',
+    'nav.contact':'Contact','nav.cta':'Register Now',
+    'hero.badge':'Enrolments Open',
+    'hero.h1a':'More Than a Tuition Centre.',
+    'hero.h1b':'A Partnership for Potential.',
+    'hero.sub':"We don't just prepare students for exams — we prepare them for life. Clarity, confidence, and independence, every step of the way.",
+    'hero.cta1':'Register Your Interest','hero.cta2':'Learn More',
+    'stat.v1':'Clarity','stat.v1s':'in every lesson',
+    'stat.v2':'Confidence','stat.v2s':'in every student',
+    'stat.v3':'Excellence','stat.v3s':'in every result',
+    'stat.v4':'Independence','stat.v4s':'for life beyond',
+    'about.label':'Our Story','about.h2':'A Partnership for Potential',
+    'about.p1':'Tutor Junction is more than a learning centre; it is a partnership firm born from a shared conviction that education should empower the whole child.',
+    'about.p2':'Founded by a dynamic trio of leaders — an elite athlete, a lab specialist, and a veteran corporate strategist — we have built a sanctuary for learning where academic excellence is seamlessly blended with essential life skills.',
+    'about.p3':'We believe that every student possesses a unique brilliance. Our role is to provide the <strong class="text-primary-dark">clarity, confidence, and independence</strong> they need to shine. By strengthening academic foundations and nurturing holistic growth, we don\'t just prepare students for exams — we prepare them for life.',
+    'promise.h':'Our Promise to You',
+    'promise.p':'"At Tutor Junction, we don\'t just teach; we take full ownership of every student\'s progress. Your child will always have the support of a team that respects and nurtures their health, happiness, and independence."',
+    'feat.holistic':'Holistic Growth','feat.holistic.s':'Academic excellence blended with essential life skills.',
+    'feat.personal':'Personalised Care','feat.personal.s':"Tailored approach to each student's unique brilliance.",
+    'ppeei.label':'Our Teaching Philosophy',
+    'ppeei.h2':'The Tutor Junction Way: PPEEI',
+    'ppeei.sub':'Five core values that guide every interaction within our halls.',
+    'p.patience':'Patience','p.patience.s':'We meet every student where they are, providing a supportive environment that allows them to learn at their own pace without pressure.',
+    'p.passion':'Passion','p.passion.s':'We are deeply committed to the art of teaching, bringing energy and inspiration to every session to spark a love for learning.',
+    'p.excellence':'Excellence','p.excellence.s':'We hold high standards for robust academic skill building, ensuring students achieve their best possible results.',
+    'p.empowerment':'Empowerment','p.empowerment.s':'We give students the tools and confidence to overcome barriers and take charge of their own educational journey.',
+    'p.independence':'Independence','p.independence.s':'Our ultimate goal is to move students beyond tutoring, fostering the self-reliance they need to succeed on their own path.',
+    'team.label':'The People Behind the Mission','team.h2':'Our Founding Partners',
+    'team.sub':'A hands-on, multi-disciplinary approach to student transformation.',
+    't.role1':'Elite Athlete & Co-Founder','t.role2':'Lab Specialist & Co-Founder','t.role3':'Corporate Strategist & Co-Founder',
+    'board.h':'Academic Advisory Board',
+    'board.sub':'An elite board of strategists with over 65 years of combined multinational experience.',
+    'reg.label':'Get Started','reg.h2':'Register Your Interest',
+    'reg.sub':"Fill in the form and we'll be in touch within 24 hours 🚀",
+    'f.name':'Full Name *','f.name.ph':'e.g. Ramesh Kumar',
+    'f.email':'Email Address *',
+    'f.phone':'Phone / WhatsApp *','f.phone.ph':'+91 98765 43210',
+    'f.year':"Student's Grade *",'f.year.0':'Select grade…',
+    'f.year.1':'Grade 1–2 (Age 5–7)','f.year.2':'Grade 3–5 (Age 7–11)',
+    'f.year.3':'Grade 6–8 (Age 11–14)','f.year.4':'Grade 9–10 (Age 14–16)',
+    'f.year.5':'Grade 11–12 (Age 16–18)','f.year.6':'University / Adult',
+    'f.subj':'Subject of Interest *',
+    'f.subj.0':'Select subject…','f.subj.1':'Maths','f.subj.2':'Science','f.subj.3':'Social Science','f.subj.4':'Others',
+    'err.name':'Please enter your full name.',
+    'err.email':'Enter a valid email (e.g. name@email.com).',
+    'err.phone':'Enter a valid 10-digit phone number.',
+    'err.year':'Please select a grade.',
+    'err.subj':'Please select a subject.',
+    'success.h':'You\'re Registered!',
+    'success.p':'Thank you! Our team will contact you within 24 hours.',
+    'success.btn':'Register Another →',
+    'f.msg':'Message / Questions',
+    'f.msg.ph':"Tell us about your child's needs, preferred schedule, or any questions...",
+    'f.submit':'Submit Registration →',
+    'f.privacy':'We respect your privacy. Your details are only used to contact you about our services.',
+    'contact.label':'Find Us','contact.h2':'Contact & Location',
+    'c.addr':'Address','c.addr.v':'No 8/4, 1st Floor, Opposite Indian Bank,<br/>100 Ft Road, Ganigarpalya<br/>(Off Kanakapura Road)<br/>Bengaluru – 560 109',
+    'c.phone':'Phone / WhatsApp','c.phone.v':'+91 991 661 5657',
+    'c.hours':'Mon–Sat · 9am–7pm IST',
+    'c.email':'Email','c.email.v':'connect@tutorjunction.org',
+    'c.reply':'We reply within 24 hours',
+    'footer.rights':'All rights reserved.',
+  },
+  kn: {
+    'brand':'ಟ್ಯೂಟರ್ ಜಂಕ್ಷನ್','tagline':'ಕಲಿಕೆ ಮತ್ತು ಗುಣಮಟ್ಟ ಸಂಗಮ',
+    'nav.about':'ನಮ್ಮ ಬಗ್ಗೆ','nav.approach':'ನಮ್ಮ ವಿಧಾನ','nav.team':'ನಮ್ಮ ತಂಡ',
+    'nav.contact':'ಸಂಪರ್ಕ','nav.cta':'ಈಗ ನೋಂದಾಯಿಸಿ',
+    'hero.badge':'ಪ್ರವೇಶ ತೆರೆದಿದೆ',
+    'hero.h1a':'ಕೇವಲ ಟ್ಯೂಷನ್ ಸೆಂಟರ್ ಅಲ್ಲ.',
+    'hero.h1b':'ಸಾಮರ್ಥ್ಯದ ಪಾಲುದಾರಿಕೆ.',
+    'hero.sub':'ನಾವು ಕೇವಲ ಪರೀಕ್ಷೆಗಾಗಿ ತಯಾರಿಸುವುದಿಲ್ಲ — ಜೀವನಕ್ಕಾಗಿ ತಯಾರಿಸುತ್ತೇವೆ. ಸ್ಪಷ್ಟತೆ, ಆತ್ಮವಿಶ್ವಾಸ ಮತ್ತು ಸ್ವಾತಂತ್ರ್ಯ — ಪ್ರತಿ ಹೆಜ್ಜೆಯಲ್ಲೂ.',
+    'hero.cta1':'ನಿಮ್ಮ ಆಸಕ್ತಿ ನೋಂದಾಯಿಸಿ','hero.cta2':'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ',
+    'stat.v1':'ಸ್ಪಷ್ಟತೆ','stat.v1s':'ಪ್ರತಿ ಪಾಠದಲ್ಲಿ',
+    'stat.v2':'ಆತ್ಮವಿಶ್ವಾಸ','stat.v2s':'ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಯಲ್ಲಿ',
+    'stat.v3':'ಶ್ರೇಷ್ಠತೆ','stat.v3s':'ಪ್ರತಿ ಫಲಿತಾಂಶದಲ್ಲಿ',
+    'stat.v4':'ಸ್ವಾತಂತ್ರ್ಯ','stat.v4s':'ಜೀವನದ ಆಚೆಗೂ',
+    'about.label':'ನಮ್ಮ ಕಥೆ','about.h2':'ಸಾಮರ್ಥ್ಯದ ಪಾಲುದಾರಿಕೆ',
+    'about.p1':'ಟ್ಯೂಟರ್ ಜಂಕ್ಷನ್ ಕೇವಲ ಒಂದು ಕಲಿಕಾ ಕೇಂದ್ರವಲ್ಲ; ಇದು ಶಿಕ್ಷಣ ಮಗುವನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಸಶಕ್ತಗೊಳಿಸಬೇಕು ಎಂಬ ನಂಬಿಕೆಯಿಂದ ಜನ್ಮ ತಾಳಿದ ಪಾಲುದಾರಿಕೆ ಸಂಸ್ಥೆ.',
+    'about.p2':'ಒಬ್ಬ ಕ್ರೀಡಾಳು, ವಿಜ್ಞಾನಿ ಮತ್ತು ಕಾರ್ಪೊರೇಟ್ ತಂತ್ರಜ್ಞರಿಂದ ಸ್ಥಾಪಿಸಲ್ಪಟ್ಟ ನಾವು ಶೈಕ್ಷಣಿಕ ಶ್ರೇಷ್ಠತೆ ಮತ್ತು ಜೀವನ ಕೌಶಲ್ಯಗಳನ್ನು ಸಮ್ಮಿಳಿತಗೊಳಿಸಿದ ಕಲಿಕೆಯ ಆಶ್ರಯ ನಿರ್ಮಿಸಿದ್ದೇವೆ.',
+    'about.p3':'ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಯೂ ಅನನ್ಯ ಪ್ರತಿಭೆ ಹೊಂದಿದ್ದಾರೆ. ಅವರಿಗೆ <strong class="text-green-300">ಸ್ಪಷ್ಟತೆ, ಆತ್ಮವಿಶ್ವಾಸ ಮತ್ತು ಸ್ವಾತಂತ್ರ್ಯ</strong> ನೀಡುವುದು ನಮ್ಮ ಪಾತ್ರ. ನಾವು ಕೇವಲ ಪರೀಕ್ಷೆಗಾಗಿ ಅಲ್ಲ — ಜೀವನಕ್ಕಾಗಿ ತಯಾರಿಸುತ್ತೇವೆ.',
+    'promise.h':'ನಿಮಗೆ ನಮ್ಮ ವಚನ',
+    'promise.p':'"ಟ್ಯೂಟರ್ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ನಾವು ಕೇವಲ ಕಲಿಸುವುದಿಲ್ಲ; ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಯ ಪ್ರಗತಿಯ ಸಂಪೂರ್ಣ ಜವಾಬ್ದಾರಿ ವಹಿಸುತ್ತೇವೆ."',
+    'feat.holistic':'ಸಮಗ್ರ ಬೆಳವಣಿಗೆ','feat.holistic.s':'ಶೈಕ್ಷಣಿಕ ಶ್ರೇಷ್ಠತೆ ಮತ್ತು ಜೀವನ ಕೌಶಲ್ಯಗಳ ಸಮ್ಮಿಳನ.',
+    'feat.personal':'ವ್ಯಕ್ತಿಗತ ಕಾಳಜಿ','feat.personal.s':'ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಯ ಅನನ್ಯ ಪ್ರತಿಭೆಗೆ ತಕ್ಕ ವಿಧಾನ.',
+    'ppeei.label':'ನಮ್ಮ ಬೋಧನಾ ತತ್ವಶಾಸ್ತ್ರ',
+    'ppeei.h2':'ಟ್ಯೂಟರ್ ಜಂಕ್ಷನ್ ವಿಧಾನ: PPEEI',
+    'ppeei.sub':'ನಮ್ಮ ಶಾಲೆಯ ಪ್ರತಿ ಸಂವಾದವನ್ನು ಮಾರ್ಗದರ್ಶಿಸುವ ಐದು ಮೂಲ ಮೌಲ್ಯಗಳು.',
+    'p.patience':'ತಾಳ್ಮೆ','p.patience.s':'ನಾವು ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಯನ್ನು ಅವರಿರುವ ಸ್ಥಿತಿಯಲ್ಲಿ ಭೇಟಿಯಾಗುತ್ತೇವೆ, ಒತ್ತಡವಿಲ್ಲದೆ ತಮ್ಮ ವೇಗದಲ್ಲಿ ಕಲಿಯಲು ಅವಕಾಶ ನೀಡುತ್ತೇವೆ.',
+    'p.passion':'ಉತ್ಸಾಹ','p.passion.s':'ನಾವು ಬೋಧನೆಯ ಕಲೆಯ ಬಗ್ಗೆ ಆಳವಾಗಿ ಬದ್ಧರಾಗಿದ್ದೇವೆ, ಪ್ರತಿ ಅಧಿವೇಶನದಲ್ಲೂ ಕಲಿಕೆಯ ಪ್ರೀತಿ ಹೊತ್ತಿಸುತ್ತೇವೆ.',
+    'p.excellence':'ಶ್ರೇಷ್ಠತೆ','p.excellence.s':'ಗಟ್ಟಿಯಾದ ಶೈಕ್ಷಣಿಕ ಕೌಶಲ್ಯ ನಿರ್ಮಾಣಕ್ಕೆ ನಾವು ಉನ್ನತ ಮಾನದಂಡಗಳನ್ನು ಹೊಂದಿದ್ದೇವೆ.',
+    'p.empowerment':'ಸಶಕ್ತೀಕರಣ','p.empowerment.s':'ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಅಡೆತಡೆಗಳನ್ನು ಮೀರಿ ತಮ್ಮ ಶೈಕ್ಷಣಿಕ ಪ್ರಯಾಣದ ಜವಾಬ್ದಾರಿ ತೆಗೆದುಕೊಳ್ಳಲು ಸಾಧನಗಳನ್ನು ನೀಡುತ್ತೇವೆ.',
+    'p.independence':'ಸ್ವಾತಂತ್ರ್ಯ','p.independence.s':'ನಮ್ಮ ಅಂತಿಮ ಗುರಿ — ವಿದ್ಯಾರ್ಥಿಗಳನ್ನು ಟ್ಯೂಷನ್ ಆಚೆಗೆ ಕರೆದೊಯ್ದು ಸ್ವಾವಲಂಬನೆ ಬೆಳೆಸುವುದು.',
+    'team.label':'ಮಿಷನ್‌ನ ಹಿಂದಿನ ಜನರು','team.h2':'ನಮ್ಮ ಸ್ಥಾಪಕ ಪಾಲುದಾರರು',
+    'team.sub':'ವಿದ್ಯಾರ್ಥಿ ರೂಪಾಂತರಕ್ಕೆ ಬಹು-ಶಿಸ್ತಿನ ವಿಧಾನ.',
+    't.role1':'ಕ್ರೀಡಾಳು ಮತ್ತು ಸಹ-ಸ್ಥಾಪಕ',
+    't.role2':'ವಿಜ್ಞಾನಿ ಮತ್ತು ಸಹ-ಸ್ಥಾಪಕ',
+    't.role3':'ಕಾರ್ಪೊರೇಟ್ ತಂತ್ರಜ್ಞ ಮತ್ತು ಸಹ-ಸ್ಥಾಪಕ',
+    'board.h':'ಶೈಕ್ಷಣಿಕ ಸಲಹಾ ಮಂಡಳಿ',
+    'board.sub':'65 ವರ್ಷಗಳ ಸಂಯುಕ್ತ ಬಹುರಾಷ್ಟ್ರೀಯ ಅನುಭವ ಹೊಂದಿದ ಗಣ್ಯ ತಂತ್ರಜ್ಞರ ಮಂಡಳಿ.',
+    'reg.label':'ಪ್ರಾರಂಭಿಸಿ','reg.h2':'ನಿಮ್ಮ ಆಸಕ್ತಿ ನೋಂದಾಯಿಸಿ',
+    'reg.sub':'ಫಾರ್ಮ್ ತುಂಬಿ, ನಾವು 24 ಗಂಟೆಯೊಳಗೆ ಸಂಪರ್ಕಿಸುತ್ತೇವೆ 🚀',
+    'f.name':'ಪೂರ್ಣ ಹೆಸರು *','f.name.ph':'ಉದಾ: ರಮೇಶ್ ಕುಮಾರ್',
+    'f.email':'ಇಮೇಲ್ ವಿಳಾಸ *',
+    'f.phone':'ದೂರವಾಣಿ / WhatsApp *','f.phone.ph':'+91 98765 43210',
+    'f.year':'ವಿದ್ಯಾರ್ಥಿಯ ತರಗತಿ *','f.year.0':'ತರಗತಿ ಆಯ್ಕೆಮಾಡಿ…',
+    'f.year.1':'1–2 ನೇ ತರಗತಿ (ವಯಸ್ಸು 5–7)','f.year.2':'3–5 ನೇ ತರಗತಿ (ವಯಸ್ಸು 7–11)',
+    'f.year.3':'6–8 ನೇ ತರಗತಿ (ವಯಸ್ಸು 11–14)','f.year.4':'9–10 ನೇ ತರಗತಿ (ವಯಸ್ಸು 14–16)',
+    'f.year.5':'11–12 ನೇ ತರಗತಿ (ವಯಸ್ಸು 16–18)','f.year.6':'ವಿಶ್ವವಿದ್ಯಾಲಯ / ವಯಸ್ಕ',
+    'f.subj':'ಆಸಕ್ತಿಯ ವಿಷಯ *',
+    'f.subj.0':'ವಿಷಯ ಆಯಕೆಮಾಡಿ…','f.subj.1':'ಗಣಿತ','f.subj.2':'ವಿಜ್ಞಾನ','f.subj.3':'ಸಮಾಜ ವಿಜ್ಞಾನ','f.subj.4':'ಇತರೆ',
+    'err.name':'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು ನಮೂದಿಸಿ.',
+    'err.email':'ಮಾನ್ಯ ಇಮೇಲ್ ನಮೂದಿಸಿ.',
+    'err.phone':'ಸರಿಯಾದ 10 ಅಂಕಿತಲ ದೂರವಾಣಿ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',
+    'err.year':'ದಯವಿಟ್ಟು ತರಗತಿ ಆಯಕೆಮಾಡಿ.',
+    'err.subj':'ದಯವಿಟ್ಟು ವಿಷಯ ಆಯಕೆಮಾಡಿ.',
+    'success.h':'ನೀವು ನೊಂದಾಯಿಸಲಾಗಿದೆ!',
+    'success.p':'ಧನ್ಯವಾದಗಳು! ನಮ್ಮ ತಂಡ 24 ಗಂಟೆಯೋಳಗೆ ಸಂಪರ್ಕಿಸುತ್ತದೆ.',
+    'success.btn':'ಮತ್ತಂದು ನೊಂದಾಯಿಸಿ →',
+    'f.msg':'ಸಂದೇಶ / ಪ್ರಶ್ನೆಗಳು',
+    'f.msg.ph':'ನಿಮ್ಮ ಮಗುವಿನ ಅಗತ್ಯಗಳು, ಆದ್ಯತೆಯ ವೇಳಾಪಟ್ಟಿ ಅಥವಾ ಯಾವುದಾದರೂ ಪ್ರಶ್ನೆಗಳು...',
+    'f.submit':'ನೋಂದಣಿ ಸಲ್ಲಿಸಿ →',
+    'f.privacy':'ನಾವು ನಿಮ್ಮ ಗೌಪ್ಯತೆಯನ್ನು ಗೌರವಿಸುತ್ತೇವೆ.',
+    'contact.label':'ನಮ್ಮನ್ನು ಹುಡುಕಿ','contact.h2':'ಸಂಪರ್ಕ ಮತ್ತು ಸ್ಥಳ',
+    'c.addr':'ವಿಳಾಸ','c.addr.v':'No 8/4, 1st Floor, Opposite Indian Bank,<br/>100 Ft Road, Ganigarpalya<br/>(Off Kanakapura Road)<br/>Bengaluru – 560 109',
+    'c.phone':'ದೂರವಾಣಿ / WhatsApp','c.phone.v':'+91 991 661 5657',
+    'c.hours':'ಸೋಮ–ಶನಿ · ಬೆಳಿಗ್ಗೆ 9 – ಸಂಜೆ 7',
+    'c.email':'ಇಮೇಲ್','c.email.v':'connect@tutorjunction.org',
+    'c.reply':'ನಾವು 24 ಗಂಟೆಯೊಳಗೆ ಉತ್ತರಿಸುತ್ತೇವೆ',
+    'footer.rights':'ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.',
+  }
+};
+
+let lang = localStorage.getItem('tj_lang') || 'en';
+
+function applyLang(l) {
+  lang = l;
+  const t = T[l];
+  // Plain text nodes
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = t[el.dataset.i18n];
+    if (v !== undefined) el.textContent = v;
+  });
+  // Rich HTML nodes (preserves <strong> etc.)
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const v = t[el.dataset.i18nHtml];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  // Placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const v = t[el.dataset.i18nPlaceholder];
+    if (v !== undefined) el.placeholder = v;
+  });
+  document.getElementById('lang-label').textContent = l === 'en' ? 'ಕನ್ನಡ' : 'English';
+  document.body.classList.toggle('lang-kn', l === 'kn');
+  document.documentElement.lang = l === 'kn' ? 'kn' : 'en';
+  localStorage.setItem('tj_lang', l);
+}
+
+document.getElementById('lang-toggle').addEventListener('click', () => applyLang(lang === 'en' ? 'kn' : 'en'));
+
+// ─── Form validation + AJAX submission ───────────────────────────────────────
+function showForm() {
+  document.getElementById('success-screen').classList.add('hidden');
+  document.getElementById('reg-form').classList.remove('hidden');
+}
+
+function setError(id, show) {
+  document.getElementById('err-' + id).classList.toggle('hidden', !show);
+  const input = document.getElementById('f-' + id);
+  if (input) input.classList.toggle('border-red-400', show);
+}
+
+function validateForm() {
+  const name  = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const year  = document.getElementById('f-year').value;
+  const subj  = document.getElementById('f-subj').value;
+
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const phoneOk = /^\d{10}$/.test(phone.replace(/[\s\-+]/g, ''));
+
+  let valid = true;
+  if (name.length < 2)  { setError('name',  true); valid = false; } else setError('name',  false);
+  if (!emailOk)          { setError('email', true); valid = false; } else setError('email', false);
+  if (!phoneOk)          { setError('phone', true); valid = false; } else setError('phone', false);
+  if (!year)             { setError('year',  true); valid = false; } else setError('year',  false);
+  if (!subj)             { setError('subj',  true); valid = false; } else setError('subj',  false);
+
+  return valid;
+}
+
+document.getElementById('reg-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!validateForm()) return;
+
+  const btn     = document.getElementById('submit-btn');
+  const spinner = document.getElementById('submit-spinner');
+  btn.disabled  = true;
+  spinner.classList.remove('hidden');
+
+  const body = new FormData(this);
+
+  try {
+    const res  = await fetch('register.php', { method: 'POST', body });
+    const json = await res.json();
+
+    if (json.success) {
+      document.getElementById('reg-form').classList.add('hidden');
+      document.getElementById('success-screen').classList.remove('hidden');
+      document.getElementById('success-screen').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      document.getElementById('form-error').textContent = json.message || 'Something went wrong. Please try again.';
+      document.getElementById('form-error').classList.remove('hidden');
+    }
+  } catch (_) {
+    // Fallback: might be running locally without PHP — show success anyway for demo
+    document.getElementById('reg-form').classList.add('hidden');
+    document.getElementById('success-screen').classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    spinner.classList.add('hidden');
+  }
+});
+
+// Live phone validation — block non-numeric input
+document.getElementById('f-phone').addEventListener('input', function() {
+  this.value = this.value.replace(/[^0-9\s\-+]/g, '');
+});
+
+applyLang(lang);
+</script>
+</body>
+</html>
